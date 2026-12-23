@@ -1,7 +1,7 @@
 name: Outreach cycle
 on:
   schedule:
-    - cron: "17 6-16 * * *"
+    - cron: "17 4-17 * * *"
   workflow_dispatch:
 permissions:
   contents: write
