@@ -35,8 +35,9 @@ for it in queue:
     if sent >= MAX_SENDS: break
     if it["id"] in state: continue
     if it.get("not_before") and now.isoformat() < it["not_before"]: continue
-    w = it.get("window", [6, 13])
-    if not (w[0] <= now.hour < w[1]): continue
+    # Window widened 23 Dec: GitHub schedules land at unpredictable times, so send in any run between 04:00 and 18:00 UTC
+    # (08:00-22:00 Gulf time) on weekdays.
+    if not (4 <= now.hour < 18): continue
     if it.get("weekdays_only", True) and now.weekday() > 4: continue
     p = {"account_id": it["account_id"], "to": it["to"], "cc": CC, "subject": it["subject"], "body": it["body"],
          "from_name": it["mailbox"], "first": it.get("kind", "first") == "first"}
