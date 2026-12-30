@@ -2,7 +2,7 @@
 // Guards (DB side): admin token, mailbox active + test passed + connected, per-mailbox daily cap, one first email per lead.
 import { rpc, decrypt, googleToken } from "../lib/util.js";
 
-const ALLOWED_CC = new Set(["akshat.jain@applore.in", "satyam.applore@gmail.com"]);
+const ALLOWED_CC = new Set(["akshat.jain@applore.in", "satyam.applore@gmail.com", "siddharth.bhatt@applore.in"]);
 const EMAIL = /^[^@\s<>",;]+@[^@\s<>",;]+\.[^@\s<>",;]+$/;
 const clean = (s) => String(s ?? "").replace(/[\r\n]+/g, " ").trim();
 

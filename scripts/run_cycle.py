@@ -39,7 +39,7 @@ for it in queue:
     # (08:00-22:00 Gulf time) on weekdays.
     if not (4 <= now.hour < 18): continue
     if it.get("weekdays_only", True) and now.weekday() > 4: continue
-    p = {"account_id": it["account_id"], "to": it["to"], "cc": CC, "subject": it["subject"], "body": it["body"],
+    p = {"account_id": it["account_id"], "to": it["to"], "cc": it.get("cc") or CC, "subject": it["subject"], "body": it["body"],
          "from_name": it["mailbox"], "first": it.get("kind", "first") == "first"}
     if it.get("thread_id"): p["thread_id"] = it["thread_id"]
     j = api("/api/send", p)
