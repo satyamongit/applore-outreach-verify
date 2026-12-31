@@ -55,7 +55,7 @@ for it in queue:
 json.dump(state, open(".github/state.json", "w"), indent=1)
 
 res = {"at": datetime.datetime.utcnow().isoformat() + "Z", "blocked": blocked, "threads": []}
-for a in range(1, 27):
+for a in range(1, 51):
     d = api("/api/inbox", {"account_id": a, "q": "in:anywhere newer_than:3d -from:me -category:promotions -category:social"})
     for t in d.get("threads", []) if isinstance(d, dict) else []:
         for m in t.get("messages", [])[-1:]:
